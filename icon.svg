@@ -1,0 +1,61 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- "11" drawn as paths so it renders the same regardless of installed fonts.
+       Two bold sans-serif "1" shapes, slightly tilted off the baseline for energy. -->
+  <g fill="#ffffff">
+    <!-- Left "1" -->
+    <path d="
+      M 130 180
+      L 130 215
+      L 175 215
+      L 175 385
+      L 110 385
+      L 110 420
+      L 240 420
+      L 240 385
+      L 215 385
+      L 215 155
+      L 180 155
+      Z"/>
+    <!-- Right "1" -->
+    <path d="
+      M 322 180
+      L 322 215
+      L 367 215
+      L 367 385
+      L 302 385
+      L 302 420
+      L 432 420
+      L 432 385
+      L 407 385
+      L 407 155
+      L 372 155
+      Z"/>
+  </g>
+
+  <!-- Arc-arrow: starts above-left of the 11, sweeps over the top,
+       and lands pointing down at the right "1" - reading as "jump to definition". -->
+  <path d="
+    M 145 130
+    Q 256 30 380 130
+    L 380 245"
+    stroke="url(#arrow)"
+    stroke-width="28"
+    fill="none"
+    stroke-linecap="round"/>
+  <!-- Arrowhead -->
+  <path d="M 348 240 L 380 295 L 412 240 Z" fill="#f43f5e"/>
+</svg>

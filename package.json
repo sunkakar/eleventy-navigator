@@ -1,0 +1,67 @@
+{
+  "name": "eleventy-navigator",
+  "displayName": "Eleventy Navigator",
+  "description": "Go to definition (Ctrl/Cmd+click) for Eleventy includes, extends, imports, render tags, and front-matter layouts.",
+  "version": "0.1.1",
+  "publisher": "SunnyKakar",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "eleventy",
+    "11ty",
+    "nunjucks",
+    "liquid",
+    "njk",
+    "include",
+    "partial"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:njk",
+    "onLanguage:nunjucks",
+    "onLanguage:liquid",
+    "onLanguage:html",
+    "onLanguage:markdown",
+    "onLanguage:handlebars"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Eleventy Navigator",
+      "properties": {
+        "eleventyNavigator.inputDir": {
+          "type": "string",
+          "default": ".",
+          "description": "Eleventy input directory, relative to the workspace root (matches `dir.input` in your Eleventy config)."
+        },
+        "eleventyNavigator.includesDir": {
+          "type": "string",
+          "default": "_includes",
+          "description": "Eleventy includes directory, relative to the input directory (matches `dir.includes` in your Eleventy config)."
+        },
+        "eleventyNavigator.layoutsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Eleventy layouts directory, relative to the input directory (matches `dir.layouts`). Leave empty to fall back to the includes directory."
+        },
+        "eleventyNavigator.fallbackExtensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [".njk", ".html", ".liquid", ".md", ".hbs", ".ejs", ".mustache", ".11ty.js", ".11ty.cjs"],
+          "description": "Extensions tried when the include reference has no file extension (e.g. `{% include \"header\" %}`)."
+        },
+        "eleventyNavigator.extraSearchDirs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Additional directories (relative to workspace root) to search when resolving includes."
+        }
+      }
+    }
+  }
+}
